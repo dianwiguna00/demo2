@@ -1,0 +1,1384 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KELAS BELAJAR | Penilaian Seluruh Mata Pelajaran</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #101735;
+    --purple: #673de6;
+    --blue: #328cff;
+    --cyan: #37d5ee;
+    --yellow: #ffcf55;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #353078 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #173e77 0%, transparent 35%),
+        linear-gradient(135deg, #101735, #171943 55%, #101e42);
+    overflow-x: hidden;
+}
+
+.overlay {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* DEKORASI LATAR */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .15;
+    pointer-events: none;
+}
+
+.circle.one {
+    width: 250px;
+    height: 250px;
+    background: #36c9ff;
+    top: 15%;
+    left: -100px;
+}
+
+.circle.two {
+    width: 300px;
+    height: 300px;
+    background: #a45aff;
+    bottom: 5%;
+    right: -120px;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    background: rgba(12,20,49,.55);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    background: linear-gradient(135deg,#35caff,#7654ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 5px 20px #328cff55;
+}
+
+.brand h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.brand p {
+    font-size: 20px;
+    color: #a9c7ff;
+    margin-top: 4px;
+}
+
+.year {
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #ffe08a;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* KONTEN UTAMA */
+
+.content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+/* BAGIAN KIRI */
+
+.intro {
+    padding: 15px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 30px;
+    color: #a9f3ff;
+    background: rgba(55,213,238,.12);
+    border: 1px solid rgba(55,213,238,.3);
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.intro h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.intro h1 span {
+    background: linear-gradient(90deg,#45d9ff,#a68aff,#ffcf55);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.intro > p {
+    font-size: 22px;
+    line-height: 1.7;
+    color: #c6d3f3;
+    max-width: 520px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.feature {
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    font-size: 20px;
+}
+
+/* ILUSTRASI */
+
+.illustration {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    align-items: center;
+}
+
+.math-item {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.math-item:nth-child(1) {
+    background: linear-gradient(135deg,#348dff,#2460d6);
+}
+
+.math-item:nth-child(2) {
+    background: linear-gradient(135deg,#9c65ff,#653bd4);
+    animation-delay: .4s;
+}
+
+.math-item:nth-child(3) {
+    background: linear-gradient(135deg,#ffcf55,#f39b26);
+    color: #34254a;
+    animation-delay: .8s;
+}
+
+.math-item:nth-child(4) {
+    background: linear-gradient(135deg,#29d7c2,#139a9d);
+    animation-delay: 1.2s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* KARTU LOGIN */
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 28px;
+    background: linear-gradient(
+        145deg,
+        rgba(39,55,105,.95),
+        rgba(27,34,78,.96)
+    );
+    border: 1px solid rgba(255,255,255,.17);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    backdrop-filter: blur(15px);
+}
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg,#39c9ff,#7255ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 8px 25px #348dff55;
+}
+
+.card h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card .subtitle {
+    text-align: center;
+    color: #bac9ed;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.input-label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #e2eaff;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 19px 15px;
+    border: 2px solid rgba(116,168,255,.4);
+    border-radius: 15px;
+    background: #111b42;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    outline: none;
+    transition: .3s;
+}
+
+input::placeholder {
+    color: #7184b6;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+input:focus {
+    border-color: #42d7ff;
+    box-shadow: 0 0 0 4px rgba(55,213,238,.13);
+}
+
+/* TOMBOL */
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 19px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(100deg,#328cff,#7651ef);
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 25px rgba(50,140,255,.3);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(50,140,255,.45);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:disabled {
+    background: #68738f;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* PESAN */
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    min-height: 48px;
+    line-height: 1.4;
+}
+
+.loading {
+    color: #ffe08a;
+    background: rgba(255,207,85,.1);
+}
+
+.error {
+    color: #ff9b9b;
+    background: rgba(255,80,80,.12);
+}
+
+.success {
+    color: #75f3b5;
+    background: rgba(70,255,160,.1);
+}
+
+/* PETUNJUK */
+
+.hint {
+    text-align: center;
+    margin-top: 18px;
+    color: #aebee2;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #aab8dc;
+    font-size: 20px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    background: rgba(12,20,49,.35);
+}
+
+footer span {
+    color: #54d6ff;
+    font-weight: bold;
+}
+
+
+/* IDENTITAS SISWA */
+.identity-panel {
+    margin-bottom: 24px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(55,213,238,.08);
+    border: 1px solid rgba(55,213,238,.25);
+}
+.identity-panel .identity-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #a9f3ff;
+    text-align: center;
+}
+.identity-panel .identity-text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #d4def8;
+    text-align: center;
+    margin-bottom: 14px;
+}
+.identity-panel select {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 2px solid rgba(116,168,255,.4);
+    border-radius: 15px;
+    background: #111b42;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    outline: none;
+}
+.identity-panel select:focus {
+    border-color: #42d7ff;
+    box-shadow: 0 0 0 4px rgba(55,213,238,.13);
+}
+.identity-panel select:disabled {
+    opacity: .65;
+}
+.identity-panel .identity-label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0 8px;
+    color: #e2eaff;
+}
+.identity-panel button {
+    margin-top: 8px;
+}
+#namaTersimpan {
+    color: #75f3b5;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+}
+#kelasTersimpan {
+    color: #a9f3ff;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 6px;
+}
+[hidden] { display: none !important; }
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    header {
+        padding: 18px 20px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 20px;
+    }
+
+    .intro {
+        text-align: center;
+        padding: 5px;
+    }
+
+    .intro > p {
+        margin: auto;
+    }
+
+    .features {
+        justify-content: center;
+    }
+
+    .illustration {
+        margin-top: 25px;
+    }
+
+    .card {
+        max-width: 500px;
+    }
+}
+
+@media(max-width:500px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .brand h2 {
+        font-size: 23px;
+    }
+
+    .brand p {
+        font-size: 20px;
+    }
+
+    .year {
+        font-size: 20px;
+    }
+
+    .content {
+        padding: 25px 15px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+
+    .intro > p {
+        font-size: 20px;
+    }
+
+    .math-item {
+        width: 62px;
+        height: 62px;
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 27px 20px;
+        border-radius: 22px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    input[type="text"] {
+        font-size: 25px;
+    }
+
+    button {
+        font-size: 21px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<header>
+
+    <div class="brand">
+        <div class="logo">📚</div>
+        <div>
+            <h2>MATEMATIKA | KELAS BELAJAR</h2>
+            <p>Belajar, Berkembang, dan Berprestasi</p>
+        </div>
+    </div>
+
+    <div class="year">
+        📅 2026 / 2027
+    </div>
+
+</header>
+
+<main class="content">
+
+    <!-- BAGIAN PERKENALAN -->
+
+    <section class="intro">
+
+        <div class="tag">
+            ✨ PORTAL KELAS BELAJAR
+        </div>
+
+        <h1>
+            Saatnya Tunjukkan
+            <span>Hasil Belajarmu!</span>
+        </h1>
+
+        <p>
+            Ikuti pembelajaran dari berbagai materi.
+            Masukkan kode yang diberikan oleh guru untuk
+            memulai kegiatan pembelajaran dengan mudah,
+            tertib, dan terarah.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">📚 Seluruh Materi</div>
+            <div class="feature">📝 Penilaian Pembelajaran</div>
+            <div class="feature">🏆 Raih Hasil Terbaik</div>
+
+        </div>
+
+        <div class="illustration">
+
+            <div class="math-item">📖</div>
+            <div class="math-item">🔬</div>
+            <div class="math-item">🌍</div>
+            <div class="math-item">🎨</div>
+
+        </div>
+
+    </section>
+
+    <!-- KARTU MASUK -->
+
+    <section class="card">
+
+        <div class="card-icon">🔐</div>
+
+        <h2>SIAP MENGIKUTI PEMBELAJARAN?</h2>
+
+        <p class="subtitle">
+            Masukkan kode belajar yang diberikan
+            oleh guru untuk memulai penilaian.
+        </p>
+
+        <!-- IDENTITAS SISWA -->
+        <div class="identity-panel" id="identitasPanel">
+            <div class="identity-title">IDENTITAS PESERTA DIDIK</div>
+            <p class="identity-text" id="statusIdentitas">
+                Memeriksa identitas perangkat...
+            </p>
+
+            <div id="formIdentitas" hidden>
+                <label class="identity-label" for="kelasInput">PILIH KELAS</label>
+                <select id="kelasInput" onchange="muatDaftarSiswa()">
+                    <option value="">Pilih Kelas</option>
+                </select>
+
+                <label class="identity-label" for="namaInput">PILIH NAMA SISWA</label>
+                <select id="namaInput" disabled>
+                    <option value="">Pilih kelas terlebih dahulu</option>
+                </select>
+
+                <button id="btnSimpanNama" type="button" onclick="simpanIdentitasSiswa()">
+                    💾 SIMPAN IDENTITAS
+                </button>
+            </div>
+
+            <div id="namaTerdaftar" hidden>
+                <div id="namaTersimpan"></div>
+                <div id="kelasTersimpan"></div>
+                <p class="identity-text" style="margin:8px 0 0;">
+                    Identitas perangkat sudah terdaftar.
+                </p>
+            </div>
+        </div>
+        <iframe id="identityPostFrame" name="identityPostFrame" title="Pengiriman identitas" style="display:none"></iframe>
+
+        <div id="kodeArea" hidden>
+        <label class="input-label" for="kodeInput">
+            KODE BELAJAR
+        </label>
+
+        <div class="input-wrapper">
+
+            <input
+                type="text"
+                id="kodeInput"
+                maxlength="8"
+                placeholder="MASUKKAN KODE"
+                autocomplete="off"
+                autocapitalize="characters"
+            >
+
+        </div>
+
+        <button id="btnMulai" onclick="cekKode()">
+            🚀 MULAI BELAJAR
+        </button>
+
+        <div class="message" id="message"></div>
+
+        <p class="hint">
+            💡 Pastikan kode belajar yang dimasukkan
+            sudah benar.
+        </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 <span>KELAS BELAJAR</span>
+    | DIAN WIGUNA
+</footer>
+
+</div>
+
+<script>
+
+/* URL GOOGLE APPS SCRIPT 2: PEMERIKSAAN KODE BELAJAR */
+const API_URL =
+"https://script.google.com/macros/s/AKfycbz05boGvaQCPreibUbZpBKZ0WfsxYDDQWIJG9lFoi-hgF1clcctWLQogDyVEMRsDXUmLA/exec";
+
+/* APPS SCRIPT 3: DATABASE IDENTITAS SISWA */
+const IDENTITY_API_URL =
+"https://script.google.com/macros/s/AKfycbzZMumIDvDD97oKstSoLgqof0LXFroMsZn3lo1umBH6e7Vmec0JKmccM2b2MeO9sUs_/exec";
+
+/* API DAFTAR SISWA: SUMBER YANG SAMA DENGAN ABSENSI */
+const API_ABSENSI =
+"https://script.google.com/macros/s/AKfycbz3ov0papBV2excX7P6TqdJLnrAGHmApG1ghRLmD-V99kPAbBo6PtUIP4KfSZU_JS5a/exec";
+
+/* Samakan dengan versi aplikasi Sketchware yang sedang digunakan */
+const APP_VERSION = "demo1";
+
+let deviceIdSiswa = "";
+let versionSiswa = APP_VERSION;
+let identitasSiap = false;
+let jsonpCounter = 0;
+let dataDaftarSiswa = [];
+let prosesSimpanIdentitas = false;
+let identitasBaruDisimpan = false;
+
+/* =====================================================
+   IDENTITAS PERANGKAT
+   ANDROID: tetap memakai bridge lama Android.getDeviceId()
+   PC: memakai ID browser yang disimpan di localStorage
+   ===================================================== */
+
+function buatDeviceIdBrowser() {
+    const namaKunci = "KELAS_BELAJAR_DEVICE_ID";
+    let idTersimpan = "";
+
+    try {
+        idTersimpan = String(localStorage.getItem(namaKunci) || "").trim();
+        if (idTersimpan) return idTersimpan;
+
+        let bagianAcak;
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            bagianAcak = window.crypto.randomUUID();
+        } else {
+            bagianAcak = "xxxxxxxxyxxx4xxxyxxxyxxxxxxxxxxx".replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        }
+
+        idTersimpan = "WEB-PC-" + bagianAcak.toUpperCase();
+        localStorage.setItem(namaKunci, idTersimpan);
+        return idTersimpan;
+    } catch (err) {
+        throw new Error("Browser tidak mengizinkan penyimpanan DEVICE_ID. Buka halaman melalui browser biasa dan izinkan penyimpanan situs.");
+    }
+}
+
+function ambilIdentitasPerangkat() {
+    const statusEl = document.getElementById("statusIdentitas");
+
+    try {
+        // Aplikasi Android: pertahankan mekanisme DEVICE_ID lama.
+        if (window.Android && typeof window.Android.getDeviceId === "function") {
+            deviceIdSiswa = String(window.Android.getDeviceId() || "").trim();
+
+            if (typeof window.Android.getVersion === "function") {
+                const v = String(window.Android.getVersion() || "").trim();
+                if (v) versionSiswa = v;
+            }
+
+            if (!deviceIdSiswa) {
+                statusEl.textContent = "DEVICE_ID Android kosong. Periksa fungsi getDeviceId() pada aplikasi.";
+                statusEl.className = "identity-text error";
+                return;
+            }
+        } else {
+            // Browser PC: buat satu ID tetap untuk browser/perangkat ini.
+            deviceIdSiswa = buatDeviceIdBrowser();
+            versionSiswa = APP_VERSION;
+        }
+
+        periksaNamaSiswa();
+    } catch (err) {
+        statusEl.textContent = "Gagal membaca atau membuat DEVICE_ID: " + err.message;
+        statusEl.className = "identity-text error";
+    }
+}
+
+/* =====================================================
+   JSONP UNTUK APPS SCRIPT 3
+   ===================================================== */
+
+function panggilJSONP(url, timeoutMs = 15000) {
+    return new Promise(function(resolve, reject) {
+        const script = document.createElement("script");
+        const callbackName = "kbIdentCallback" + (++jsonpCounter);
+        let selesai = false;
+
+        const timer = setTimeout(function() {
+            if (selesai) return;
+            selesai = true;
+            bersihkan();
+            reject(new Error("Server identitas tidak merespons."));
+        }, timeoutMs);
+
+        function bersihkan() {
+            clearTimeout(timer);
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[callbackName]; } catch (e) {}
+        }
+
+        window[callbackName] = function(data) {
+            if (selesai) return;
+            selesai = true;
+            bersihkan();
+            resolve(data);
+        };
+
+        script.onerror = function() {
+            if (selesai) return;
+            selesai = true;
+            bersihkan();
+            reject(new Error("Gagal menghubungi server identitas."));
+        };
+
+        script.src = url +
+            (url.indexOf("?") >= 0 ? "&" : "?") +
+            "callback=" + encodeURIComponent(callbackName) +
+            "&_ts=" + Date.now();
+
+        document.head.appendChild(script);
+    });
+}
+
+function buatUrlIdentitas(action) {
+    return IDENTITY_API_URL +
+        "?action=" + encodeURIComponent(action) +
+        "&device_id=" + encodeURIComponent(deviceIdSiswa) +
+        "&version=" + encodeURIComponent(versionSiswa);
+}
+
+/* =====================================================
+   DAFTAR KELAS
+   ===================================================== */
+
+function muatDaftarKelas() {
+    const select = document.getElementById("kelasInput");
+    const daftarKelas = [
+        "7A","7B","7C","7D","7E","7F","7G","7H","7I",
+        "8A","8B","8C","8D","8E","8F","8G","8H",
+        "9A","9B","9C","9D","9E","9F","9G","9H","9I"
+    ];
+
+    select.innerHTML = '<option value="">Pilih Kelas</option>';
+    daftarKelas.forEach(function(kelas) {
+        const option = document.createElement("option");
+        option.value = kelas;
+        option.textContent = kelas;
+        select.appendChild(option);
+    });
+}
+
+/* =====================================================
+   MEMUAT NAMA SISWA SESUAI KELAS DARI API ABSENSI
+   ===================================================== */
+
+async function muatDaftarSiswa() {
+    const kelas = document.getElementById("kelasInput").value;
+    const selectNama = document.getElementById("namaInput");
+    const statusEl = document.getElementById("statusIdentitas");
+
+    dataDaftarSiswa = [];
+    selectNama.disabled = true;
+
+    if (!kelas) {
+        selectNama.innerHTML = '<option value="">Pilih kelas terlebih dahulu</option>';
+        return;
+    }
+
+    selectNama.innerHTML = '<option value="">Memuat daftar siswa...</option>';
+    statusEl.textContent = "Mengambil daftar siswa kelas " + kelas + "...";
+    statusEl.className = "identity-text loading";
+
+    try {
+        const response = await fetch(
+            API_ABSENSI + "?kelas=" + encodeURIComponent(kelas),
+            { method: "GET", cache: "no-store" }
+        );
+
+        if (!response.ok) throw new Error("Server daftar siswa tidak merespons.");
+
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Format daftar siswa tidak sesuai.");
+
+        dataDaftarSiswa = data.filter(function(s) {
+            return s && String(s.nama || "").trim() !== "";
+        });
+
+        selectNama.innerHTML = '<option value="">Pilih Nama Siswa</option>';
+
+        dataDaftarSiswa.forEach(function(siswa, index) {
+            const option = document.createElement("option");
+            option.value = String(index);
+            option.textContent = String(siswa.nama).trim();
+            selectNama.appendChild(option);
+        });
+
+        selectNama.disabled = dataDaftarSiswa.length === 0;
+
+        if (dataDaftarSiswa.length === 0) {
+            selectNama.innerHTML = '<option value="">Data siswa tidak ditemukan</option>';
+            statusEl.textContent = "Belum ada data siswa untuk kelas " + kelas + ".";
+            statusEl.className = "identity-text error";
+        } else {
+            statusEl.textContent = "Silakan pilih nama Anda dari daftar kelas " + kelas + ".";
+            statusEl.className = "identity-text";
+        }
+    } catch (err) {
+        selectNama.innerHTML = '<option value="">Gagal memuat nama siswa</option>';
+        selectNama.disabled = true;
+        statusEl.textContent = "Daftar siswa gagal dimuat: " + err.message;
+        statusEl.className = "identity-text error";
+    }
+}
+
+/* =====================================================
+   PERIKSA IDENTITAS YANG SUDAH TERSIMPAN
+   ===================================================== */
+
+async function periksaNamaSiswa() {
+    const statusEl = document.getElementById("statusIdentitas");
+    statusEl.textContent = "Memeriksa identitas siswa...";
+    statusEl.className = "identity-text loading";
+
+    try {
+        const data = await panggilJSONP(buatUrlIdentitas("ambil_nama"));
+
+        if (!data || data.status !== true) {
+            throw new Error(data && data.pesan ? data.pesan : "Respons server tidak valid.");
+        }
+
+        if (data.ditemukan === true && data.nama) {
+            tampilkanIdentitasTerdaftar(data.nama, data.kelas || "");
+        } else {
+            identitasSiap = false;
+            document.getElementById("identitasPanel").hidden = false;
+            document.getElementById("formIdentitas").hidden = false;
+            document.getElementById("namaTerdaftar").hidden = true;
+            document.getElementById("kodeArea").hidden = true;
+            statusEl.textContent = "Perangkat belum terdaftar. Silakan pilih kelas dan nama siswa.";
+            statusEl.className = "identity-text";
+            muatDaftarKelas();
+        }
+    } catch (err) {
+        statusEl.textContent = "Belum dapat memeriksa identitas. " + err.message;
+        statusEl.className = "identity-text error";
+    }
+}
+
+function tampilkanIdentitasTerdaftar(nama, kelas) {
+    // Identitas sudah tersimpan/terverifikasi: sembunyikan seluruh panel identitas.
+    document.getElementById("identitasPanel").hidden = true;
+
+    // Langsung tampilkan kolom kode belajar.
+    document.getElementById("kodeArea").hidden = false;
+
+    // Tandai bahwa perangkat sudah memiliki identitas yang valid.
+    identitasSiap = true;
+
+    // Pendaftaran baru sudah dihitung 1 kali oleh fungsi simpanNama() di Apps Script 3.
+    // Karena itu, jangan menambah hitungan lagi pada pembukaan pertama ini.
+    if (!identitasBaruDisimpan) {
+        catatPembukaanAplikasi();
+    }
+}
+
+
+/* =====================================================
+   CATAT PEMBUKAAN APLIKASI/WEB KE SPREADSHEET 3
+   Satu kali setiap halaman dimuat dan identitas terverifikasi.
+   Menggunakan form POST ke iframe tersembunyi agar tidak
+   bergantung pada izin CORS dari Google Apps Script.
+   ===================================================== */
+
+let pencatatanPembukaanDimulai = false;
+
+function catatPembukaanAplikasi() {
+    // Mencegah pencatatan ganda pada halaman yang sama.
+    if (pencatatanPembukaanDimulai) return;
+
+    if (!deviceIdSiswa || !identitasSiap) return;
+
+    if (!navigator.onLine) {
+        console.warn("Pencatatan pembukaan ditunda: internet tidak tersedia.");
+        return;
+    }
+
+    pencatatanPembukaanDimulai = true;
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = IDENTITY_API_URL;
+    form.target = "identityPostFrame";
+    form.style.display = "none";
+
+    const fields = {
+        action: "catat_buka",
+        device_id: deviceIdSiswa,
+        version: versionSiswa
+    };
+
+    Object.keys(fields).forEach(function(key) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    console.log("Permintaan pencatatan pembukaan dikirim ke Apps Script 3.");
+}
+
+/* =====================================================
+   SIMPAN NAMA DAN KELAS KE SPREADSHEET 3
+   ===================================================== */
+
+function simpanIdentitasSiswa() {
+    if (prosesSimpanIdentitas) return;
+
+    const kelas = document.getElementById("kelasInput").value;
+    const namaSelect = document.getElementById("namaInput");
+    const index = namaSelect.value;
+    const statusEl = document.getElementById("statusIdentitas");
+    const tombol = document.getElementById("btnSimpanNama");
+
+    if (!navigator.onLine) {
+        statusEl.textContent = "Tidak ada koneksi internet.";
+        statusEl.className = "identity-text error";
+        return;
+    }
+
+    if (!deviceIdSiswa) {
+        statusEl.textContent = "DEVICE_ID belum tersedia. Muat ulang aplikasi.";
+        statusEl.className = "identity-text error";
+        return;
+    }
+
+    if (!kelas || index === "" || !dataDaftarSiswa[Number(index)]) {
+        statusEl.textContent = "Silakan pilih kelas dan nama siswa terlebih dahulu.";
+        statusEl.className = "identity-text error";
+        return;
+    }
+
+    const siswa = dataDaftarSiswa[Number(index)];
+    const nama = String(siswa.nama || "").trim().replace(/\s+/g, " ").toUpperCase();
+
+    if (!nama) {
+        statusEl.textContent = "Nama siswa tidak valid.";
+        statusEl.className = "identity-text error";
+        return;
+    }
+
+    prosesSimpanIdentitas = true;
+    tombol.disabled = true;
+    tombol.textContent = "⏳ MENYIMPAN IDENTITAS...";
+    statusEl.textContent = "Menyimpan nama dan kelas...";
+    statusEl.className = "identity-text loading";
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = IDENTITY_API_URL;
+    form.target = "identityPostFrame";
+    form.style.display = "none";
+
+    const fields = {
+        action: "simpan_nama",
+        device_id: deviceIdSiswa,
+        version: versionSiswa,
+        nama: nama,
+        kelas: kelas
+    };
+
+    Object.keys(fields).forEach(function(key) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    let percobaan = 0;
+    const verifikasi = setInterval(async function() {
+        percobaan++;
+        try {
+            const hasil = await panggilJSONP(buatUrlIdentitas("ambil_nama"), 10000);
+            const namaSama = hasil && String(hasil.nama || "").trim().toUpperCase() === nama;
+            const kelasSama = hasil && String(hasil.kelas || "").trim().toUpperCase() === kelas.toUpperCase();
+
+            if (hasil && hasil.status === true && hasil.ditemukan === true && namaSama && kelasSama) {
+                clearInterval(verifikasi);
+                prosesSimpanIdentitas = false;
+                tombol.disabled = false;
+                tombol.textContent = "💾 SIMPAN IDENTITAS";
+                identitasBaruDisimpan = true;
+                tampilkanIdentitasTerdaftar(hasil.nama, hasil.kelas);
+                return;
+            }
+        } catch (err) {
+            // Ulangi verifikasi sampai batas percobaan tercapai.
+        }
+
+        if (percobaan >= 8) {
+            clearInterval(verifikasi);
+            prosesSimpanIdentitas = false;
+            tombol.disabled = false;
+            tombol.textContent = "💾 SIMPAN IDENTITAS";
+            statusEl.textContent = "Penyimpanan belum dapat diverifikasi. Periksa sebelum mencoba kembali.";
+            statusEl.className = "identity-text error";
+        }
+    }, 1500);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    muatDaftarKelas();
+    ambilIdentitasPerangkat();
+});
+
+
+/* CEK KODE */
+
+function cekKode() {
+
+    if (!identitasSiap) {
+        tampilPesan("Identitas siswa belum terverifikasi.", "error");
+        return;
+    }
+
+    const kodeInput = document.getElementById("kodeInput");
+    const tombol = document.getElementById("btnMulai");
+    const kode = kodeInput.value.trim().toUpperCase();
+
+    if (!navigator.onLine) {
+        tampilPesan("Tidak ada koneksi internet.", "error");
+        return;
+    }
+
+    if (kode === "") {
+        tampilPesan("Silakan masukkan kode penilaian terlebih dahulu.", "error");
+        kodeInput.focus();
+        return;
+    }
+
+    // Cegah permintaan ganda
+    if (tombol.disabled) return;
+
+    tombol.disabled = true;
+    tombol.innerHTML = "⏳ MEMERIKSA KODE BELAJAR...";
+    tampilPesan("Sedang memeriksa kode penilaian...", "loading");
+
+    let selesai = false;
+    const script = document.createElement("script");
+
+    function bersihkan() {
+        selesai = true;
+
+        if (script.parentNode) {
+            script.parentNode.removeChild(script);
+        }
+
+        if (window.kbCallback) {
+            delete window.kbCallback;
+        }
+    }
+
+    const batasWaktu = setTimeout(function() {
+        if (selesai) return;
+
+        bersihkan();
+
+        tampilPesan(
+            "Server terlalu lama merespons. Silakan coba kembali.",
+            "error"
+        );
+
+        tombol.disabled = false;
+        tombol.innerHTML = "🚀 MULAI BELAJAR";
+    }, 20000);
+
+    window.kbCallback = function(data) {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
+
+        if (data && data.status === true && data.url) {
+
+            tampilPesan(
+                "✅ Kode benar! Selamat belajar...",
+                "success"
+            );
+
+            tombol.innerHTML = "🎉 BERHASIL!";
+
+            setTimeout(function() {
+                window.location.href = data.url;
+            }, 1000);
+
+        } else {
+
+            tampilPesan(
+                data && data.pesan
+                    ? data.pesan
+                    : "Kode penilaian tidak sesuai.",
+                "error"
+            );
+
+            tombol.disabled = false;
+            tombol.innerHTML = "🚀 MULAI BELAJAR";
+            kodeInput.focus();
+        }
+    };
+
+    script.async = true;
+
+    script.onerror = function() {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
+
+        tampilPesan(
+            "Gagal menghubungi server. Periksa koneksi internet atau URL Web App.",
+            "error"
+        );
+
+        tombol.disabled = false;
+        tombol.innerHTML = "🚀 MULAI BELAJAR";
+    };
+
+    script.src =
+        API_URL +
+        "?kode=" + encodeURIComponent(kode) +
+        "&t=" + Date.now();
+
+    document.head.appendChild(script);
+}
+
+
+/* TAMPIL PESAN */
+
+function tampilPesan(teks, kelas) {
+
+    const message =
+        document.getElementById("message");
+
+    message.className = `message ${kelas}`;
+
+    message.textContent = teks;
+
+}
+
+
+/* OTOMATIS HURUF KAPITAL */
+
+document
+.getElementById("kodeInput")
+.addEventListener("input", function() {
+
+    this.value = this.value.toUpperCase();
+
+});
+
+
+/* ENTER UNTUK LOGIN */
+
+document
+.getElementById("kodeInput")
+.addEventListener("keydown", function(e) {
+
+    if(e.key === "Enter") {
+        cekKode();
+    }
+
+});
+
+
+
+
+/* STATUS INTERNET */
+
+window.addEventListener("offline", function() {
+
+    tampilPesan(
+        "⚠️ Koneksi internet terputus.",
+        "error"
+    );
+
+});
+
+window.addEventListener("online", function() {
+
+    tampilPesan(
+        "✅ Koneksi internet tersambung kembali.",
+        "success"
+    );
+
+    // Jika identitas sudah terverifikasi tetapi halaman sebelumnya offline,
+    // kirim pencatatan saat koneksi kembali.
+    if (identitasSiap && !pencatatanPembukaanDimulai) {
+        catatPembukaanAplikasi();
+    }
+
+});
+
+
+/* BLOK KLIK KANAN */
+
+document.addEventListener("contextmenu", function(e) {
+
+    e.preventDefault();
+
+});
+
+
+/* BLOK SHORTCUT INSPECT SEDERHANA */
+
+document.addEventListener("keydown", function(e) {
+
+    if(
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && e.key === "I") ||
+        (e.ctrlKey && e.shiftKey && e.key === "J") ||
+        (e.ctrlKey && e.key === "U")
+    ) {
+
+        e.preventDefault();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
